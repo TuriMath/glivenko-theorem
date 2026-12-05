@@ -1,27 +1,20 @@
-# <Theorem name>
+# Glivenko's theorem (probability theory)
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+Let μₙ (n ∈ ℕ) and μ be Borel probability measures on ℝ with characteristic functions φₙ(t) = ∫ e^{itx} dμₙ(x) and φ(t) = ∫ e^{itx} dμ(x). If φₙ(t) → φ(t) for Lebesgue-almost every t ∈ ℝ, then μₙ → μ weakly: ∫ f dμₙ → ∫ f dμ for every bounded continuous f : ℝ → ℝ.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Glivenko's theorem (probability theory)", citing K. Itô, *Introduction to Probability Theory*, Cambridge University Press, 1984, p. 87.
+**Status:** verified, Tier 3; proof in TuriMath/glivenko-theorem#3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/GlivenkoTheorem/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+This is Lévy's continuity theorem with pointwise convergence weakened to almost-everywhere convergence. Tightness of the sequence follows Mathlib's proof of `isTightMeasureSet_of_tendsto_charFun`, redone so that dominated convergence needs only a.e. convergence (along the lines t ↦ t·z with z = ±1, using that reflection preserves Lebesgue measure). Then any ultrafilter limit ν of the sequence has the same characteristic function as μ almost everywhere. Both are continuous, so they agree everywhere, and ν = μ by `Measure.ext_of_charFun`. Since every ultrafilter limit equals μ, the whole sequence converges to μ.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
-
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +22,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
