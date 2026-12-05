@@ -1,0 +1,14 @@
+{
+  "slug": "GlivenkoTheorem",
+  "issue": "TuriMath/glivenko-theorem#1",
+  "tier": 3,
+  "source": "Wikipedia 'Glivenko's theorem (probability theory)', citing K. Itô, Introduction to Probability Theory, CUP 1984, p. 87",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["isTightMeasureSet_range_of_tendsto_limsup_measureReal_inner_of_norm_eq_one", "measureReal_abs_inner_gt_le_integral_charFun", "isCompact_closure_of_isTightMeasureSet", "ProbabilityMeasure.tendsto_iff_forall_integral_rclike_tendsto", "ProbabilityMeasure.tendsto_iff_forall_integral_tendsto", "Measure.ext_of_charFun", "continuous_charFun", "Continuous.ae_eq_iff_eq", "Filter.tendsto_iff_ultrafilter", "tendsto_integral_of_dominated_convergence"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Tightness: Mathlib's isTightMeasureSet_of_tendsto_charFun proof adapted so dominated convergence uses only a.e. convergence (on the line t -> t*z, z = ±1, via reflection quasi-measure-preserving). Identification: ultrafilter limit nu of the sequence has charFun nu = charFun mu0 a.e., hence everywhere (both continuous, Lebesgue open-positive), hence nu = mu0 by Measure.ext_of_charFun. Whole sequence converges by the ultrafilter criterion."
+}
