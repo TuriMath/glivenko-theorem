@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+c880f84478c32ebc6785e7c73e842928f80790bdaf86c1ec0945a2ecdb2f3244  Theorems/GlivenkoTheorem/A.lean
+86d6bbbd8855ed516d84c1820335991c3491b60653e34e5f2a23d2245279ef4a  Theorems/GlivenkoTheorem/B.lean
+4f9f256faa313e0a67e641f82db173adb289e00e3d8b4be659d52add9f7b07af  Theorems/GlivenkoTheorem/Equiv.lean
