@@ -2,3 +2,4 @@
 import Theorems.GlivenkoTheorem.A
 import Theorems.GlivenkoTheorem.B
 import Theorems.GlivenkoTheorem.Equiv
+import Theorems.GlivenkoTheorem.Proof
